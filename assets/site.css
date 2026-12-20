@@ -46,19 +46,6 @@
   --lite: #d6e3ff;
   --pen: #cedcf0;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #121519;
-    --ink: #f1f2f4;
-    --muted: #adb6c4;
-    --line: #343940;
-    --blue: #88aeff;
-    --tint: #26364a;
-    --lite: #d6e3ff;
-    --pen: #cedcf0;
-  }
-}
 * {
   box-sizing: border-box;
 }
@@ -182,14 +169,6 @@ nav a[aria-current] {
 [data-theme="dark"] .sun {
   display: block;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .moon {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .sun {
-    display: block;
-  }
-}
 .hero {
   display: grid;
   grid-template-columns: 1fr 1.06fr;
@@ -256,14 +235,6 @@ h3 {
   width: 100%;
   height: auto;
   color: var(--pen);
-}
-.trajectory {
-  animation: trace 22s linear infinite;
-}
-@keyframes trace {
-  to {
-    stroke-dashoffset: -180;
-  }
 }
 .heading {
   justify-content: space-between;
