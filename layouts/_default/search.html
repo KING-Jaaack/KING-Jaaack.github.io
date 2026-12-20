@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1 class="page-title">Search</h1>
+<div class="field">{{ partial "icon.html" "search" }}<input id="query" type="search" placeholder="Search articles and topics" aria-label="Search articles and topics" autofocus></div>
+<div id="count" role="status"></div>
+{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  <div data-copy="{{ .Plain }} {{ delimit (.Params.tags | default slice) " " }}">{{ partial "row.html" . }}</div>
+{{ end }}
+<noscript>Use your browser’s Find command to search these articles.</noscript>
+{{ end }}

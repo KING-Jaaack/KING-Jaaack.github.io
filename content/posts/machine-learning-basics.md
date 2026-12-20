@@ -1,14 +1,14 @@
 +++
 date = '2025-08-21T14:35:45+08:00'
 draft = false
-title = 'Machine Learning Basics: A Beginners Guide'
-description = 'An introduction to fundamental concepts in machine learning'
+title = "Machine Learning Basics: A Beginner’s Guide"
+description = 'A first look at supervised, unsupervised, and reinforcement learning, and how to evaluate a model.'
+topic = 'Machine Learning'
 tags = ['machine-learning', 'AI', 'tutorial', 'basics']
 categories = ['technical']
-author = 'KING Jack'
+author = 'Jack Wang'
 +++
 
-# Machine Learning Basics: A Beginner's Guide
 
 Machine Learning (ML) has become one of the most important technologies of our time. This post covers the fundamental concepts every beginner should understand.
 

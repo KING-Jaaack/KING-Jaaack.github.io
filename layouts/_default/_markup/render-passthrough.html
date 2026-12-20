@@ -1,0 +1,5 @@
+{{- $block := eq .Type "block" -}}
+{{- $opts := dict "displayMode" $block "output" "mathml" -}}
+{{- if $block }}<div class="equation">{{ end -}}
+{{ transform.ToMath .Inner $opts }}
+{{- if $block }}</div>{{ end -}}

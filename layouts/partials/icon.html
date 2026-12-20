@@ -1,0 +1,8 @@
+<svg class="icon {{ . }}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+{{ if eq . "search" }}<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/>
+{{ else if eq . "sun" }}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+{{ else if eq . "moon" }}<path d="M21 13.3A9 9 0 0 1 10.7 3 9 9 0 1 0 21 13.3Z"/>
+{{ else if eq . "external" }}<path d="M5 19 19 5M6 5h13v13"/>
+{{ else if eq . "rss" }}<path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/><circle cx="5" cy="19" r="1" fill="currentColor"/>
+{{ else }}<path d="M3 12h18m-7-7 7 7-7 7"/>{{ end }}
+</svg>

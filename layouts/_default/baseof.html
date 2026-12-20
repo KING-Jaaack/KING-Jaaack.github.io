@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}{{ if .IsHome }} — Robotics &amp; Intelligence{{ end }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Writing" href="/posts/index.xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||''}catch{}</script>
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "site.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a href="/" class="brand"><img src="/favicon.svg" width="37" height="37" alt="">Jack Wang</a>
+    <nav aria-label="Main">
+      <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>Home</a>
+      <a href="/posts/" {{ if eq .Section "posts" }}aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>Writing</a>
+      <a href="/archive/" {{ if eq .Layout "archive" }}aria-current="page"{{ end }}>Archive</a>
+    </nav>
+    <div class="tools">
+      <a href="/search/" aria-label="Search" title="Search (/)">{{ partial "icon.html" "search" }}</a>
+      <button id="theme" aria-label="Toggle color theme" hidden>{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+    </div>
+  </header>
+  <main class="wrap" id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap foot">
+    <span>© {{ now.Year }} Jack Wang</span>
+    <a href="https://github.com/KING-Jaaack">GitHub {{ partial "icon.html" "external" }}</a>
+    <a href="mailto:wangzj36@gmail.com">Email</a>
+    <a href="/posts/index.xml">RSS {{ partial "icon.html" "rss" }}</a>
+  </footer>
+</body>
+</html>

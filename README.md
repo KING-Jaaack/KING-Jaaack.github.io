@@ -1,61 +1,19 @@
-# KING Jack's Learning Notes
+# Jack Wang — Robotics & Intelligence
 
-This is my personal blog built with Hugo and the PaperMod theme, hosted on GitHub Pages.
+Personal engineering notes at [king-jaaack.github.io](https://king-jaaack.github.io/).
 
-## About
+## Local development
 
-Welcome to my learning notes where I document my journey in:
-- Machine Learning & AI
-- Programming & Software Development
-- Technology Insights
-- Learning Experiences
+Use Hugo 0.148.2. The layouts, CSS, JavaScript and SVG illustrations are in this repository. No package install or theme checkout is needed.
 
-## Blog URL
-
-Visit my blog at: [https://KING-Jaaack.github.io/](https://KING-Jaaack.github.io/)
-
-## Tech Stack
-
-- **Static Site Generator**: [Hugo](https://gohugo.io/)
-- **Theme**: [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
-- **Hosting**: GitHub Pages
-- **Deployment**: GitHub Actions
-
-## Local Development
-
-To run the blog locally:
-
-1. Install [Hugo](https://gohugo.io/installation/)
-2. Clone this repository:
-   ```bash
-   git clone https://github.com/KING-Jaaack/KING-Jaaack.github.io.git
-   cd KING-Jaaack.github.io
-   ```
-3. Initialize submodules:
-   ```bash
-   git submodule update --init --recursive
-   ```
-4. Start the development server:
-   ```bash
-   hugo server -D
-   ```
-5. Visit `http://localhost:1313`
-
-## Creating New Posts
-
-```bash
-hugo new posts/your-post-title.md
+```sh
+hugo server -D
+hugo new content posts/my-article.md
+hugo --gc --minify
 ```
 
-## Deployment
+Add a short description and topic in the front matter. Start article sections at H2. The template renders the title, table of contents and tags. Use `\(…\)` for inline math and `$$…$$` on separate lines for display math. Hugo builds MathML at compile time.
 
-The blog is automatically deployed to GitHub Pages when changes are pushed to the `main` branch using GitHub Actions.
+Publishing a non-draft post to main updates the homepage, writing list, archive, full-text search and RSS feed through GitHub Pages.
 
-## Contact
-
-- GitHub: [KING-Jaaack](https://github.com/KING-Jaaack)
-- Email: wangzj36@gmail.com
-
----
-
-*Inspired by researchers and practitioners who share their knowledge openly.*
+Inter, Newsreader and IBM Plex Mono are self-hosted Latin subsets. License files are under `static/fonts`.

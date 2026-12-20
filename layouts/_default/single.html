@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div id="progress"></div>
+<div class="reader">
+  <article>
+    <a class="back" href="/posts/">← All writing</a>
+    <header>
+      <div class="kicker">{{ .Params.topic | default "Notes" }}</div>
+      <h1>{{ .Title }}</h1>
+      <div class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time><small>{{ .ReadingTime }} min read</small><small>{{ .WordCount }} words</small></div>
+    </header>
+    <div class="prose">{{ .Content }}</div>
+    <div class="terms">{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>
+    {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}">Older · {{ .Title }} →</a>{{ end }}
+    {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">Newer · {{ .Title }} →</a>{{ end }}
+  </article>
+  {{ if .Fragments.Headings }}<aside><div class="kicker">On this page</div>{{ .TableOfContents }}</aside>{{ end }}
+</div>
+<dialog id="zoom" aria-label="Enlarged image"><button aria-label="Close image">×</button><img alt=""></dialog>
+{{ end }}

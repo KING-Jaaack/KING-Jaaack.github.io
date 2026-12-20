@@ -1,0 +1,89 @@
+<svg class="arm" viewBox="0 0 540 380" role="img" aria-label="Engineering drawing of an articulated robot reaching for a blue cube" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="currentColor" opacity=".33"/></pattern>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="currentColor" stroke-width=".55" opacity=".6"/></pattern>
+  <radialGradient id="fade"><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="edge"><rect width="540" height="380" fill="url(#fade)"/></mask>
+  <g id="bolt"><circle r="2.6" fill="var(--paper)"/><path d="M-1 1 1-1"/></g>
+  <g id="cross"><path d="M-6 0H6M0-6V6"/></g>
+  <g id="joint">
+    <path d="M-21-28 0-36A35 35 0 0 1 27 28L8 34Z" fill="var(--tint)"/>
+    <path d="M-21-28 0-36A35 35 0 0 1 27 28L8 34Z" fill="url(#hatch)"/>
+    <circle r="35" fill="var(--paper)"/><circle r="32" stroke-width=".8"/>
+    <circle r="23" fill="var(--tint)"/><circle r="20" fill="var(--paper)"/>
+    <circle r="16" stroke-width=".8"/><circle r="11" fill="var(--blue)" stroke="var(--blue)"/>
+    <circle r="6" stroke="var(--paper)" stroke-width=".9"/>
+    {{ range seq 8 }}<use href="#bolt" transform="rotate({{ mul . 45 }}) translate(0 -27)" stroke-width="1"/>{{ end }}
+  </g>
+</defs>
+<rect width="540" height="380" fill="url(#dots)" mask="url(#edge)"/>
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width=".75" opacity=".56">
+    <path d="M29 298H518M371 42V364M102 142V344M285 12V165M90 63H460" stroke-dasharray="6 5 1 5"/>
+    <ellipse cx="371" cy="298" rx="125" ry="42" stroke-dasharray="3 5"/>
+    <ellipse cx="371" cy="298" rx="94" ry="31"/>
+    <path d="M156 298a215 215 0 0 1 309-194M182 298a189 189 0 0 1 260-175" stroke-dasharray="4 6"/>
+    <path d="M75 298a296 296 0 0 1 138-250M82 354l388-72M184 278l261 65"/>
+    <use href="#cross" x="67" y="63"/><use href="#cross" x="453" y="63"/><use href="#cross" x="478" y="195"/><use href="#cross" x="216" y="251"/>
+  </g>
+  <g stroke="var(--blue)">
+    <path d="M102 290C100 144 191 125 252 150S257 277 216 298" stroke-dasharray="5 5" class="trajectory"/>
+    <circle cx="216" cy="298" r="3" fill="var(--blue)"/>
+    <path d="M445 211v-44m-4 6 4-6 4 6m-4 38 36 14m-5-6 5 6-8 1m-28-15-26 16m3-7-3 7 8-1"/>
+  </g>
+  <g fill="var(--blue)" stroke="none" font-size="11" font-family="var(--mono)"><text x="441" y="159">Z</text><text x="489" y="230">X</text><text x="407" y="238">Y</text></g>
+  <!-- Pedestal and rotary stage -->
+  <g stroke-width="1.45" fill="var(--paper)">
+    <path d="M301 289a70 21 0 0 0 140 0v13a70 21 0 0 1-140 0Z" fill="var(--tint)"/>
+    <path d="M301 289a70 21 0 0 0 140 0v13a70 21 0 0 1-140 0Z" fill="url(#hatch)"/>
+    <ellipse cx="371" cy="289" rx="70" ry="21"/>
+    <ellipse cx="371" cy="289" rx="64" ry="18" stroke-width=".65"/>
+    {{ range slice 315 427 }}<use href="#bolt" x="{{ . }}" y="293"/>{{ end }}
+    <use href="#bolt" x="370" y="304"/>
+    <path d="M323 284 334 258H408L419 284a48 15 0 0 1-96 0Z"/>
+    <path d="M405 288 397 263 408 258 419 284Q419 292 405 294Z" fill="url(#hatch)" stroke-width=".6"/>
+    <ellipse cx="371" cy="258" rx="37" ry="11"/>
+    <path d="M335 253a36 10 0 0 0 72 0v9a36 10 0 0 1-72 0Z" fill="var(--blue)"/>
+    <path d="M334 254V227L387 198 408 222V254Q371 272 334 254Z"/>
+    <path d="M341 278v9m5-8v9m5-8v9m5-8v9m5-8v8"/>
+    <!-- Shoulder link, machined side face and recessed opening -->
+    <path d="M347 243 258 79 295 34 319 42 412 215V237L385 262Z"/>
+    <path d="M296 76 319 42 412 215 391 235Z" fill="var(--tint)"/>
+    <path d="M296 76 319 42 412 215 391 235Z" fill="url(#hatch)" stroke-width=".75"/>
+    <path d="M279 95 338 207 365 191 308 81Z" stroke-width=".9"/>
+    <path d="M292 104 308 98 354 186 339 194Z" fill="var(--tint)"/>
+    <path d="M292 104 308 98 309 105 296 111Z" fill="url(#hatch)"/>
+    <path d="M308 105 349 184 338 190M322 61 396 201" stroke-width=".8"/>
+    <use href="#joint" transform="translate(362 229) scale(1.1)"/>
+    <!-- Upper link -->
+    <path d="M114 111 135 95 267 38 293 36 313 77 140 157 109 149Z"/>
+    <path d="M114 111 274 48 293 36 313 77 140 157 109 149Z" fill="var(--tint)"/>
+    <path d="M121 119 267 59 287 78 140 146 111 140Z"/>
+    <path d="M160 111 247 75 259 90 170 128Z" fill="var(--tint)"/>
+    <path d="M160 111 247 75 250 81 164 117Z" fill="url(#hatch)"/>
+    <path d="M152 102 251 61M168 133 260 94M154 96 243 57" stroke-width=".85"/>
+    <use href="#joint" transform="translate(281 68) scale(.96)"/>
+    <path d="M297 101 292 112Q284 121 279 114L269 102M156 89Q183 57 218 57L252 47" stroke-width="2"/>
+    <!-- Wrist and parallel gripper -->
+    <path d="M105 118 144 132 121 180 82 165Z"/>
+    <path d="M123 140 145 134 123 182 108 188 111 166Z" fill="url(#hatch)"/>
+    <path d="M89 151 121 164 116 174 84 161Z" fill="var(--blue)"/>
+    <use href="#joint" transform="translate(121 129) scale(.74)"/>
+    <path d="M77 175 91 169 129 179 115 186Z"/>
+    <path d="M77 175 115 186V202L77 191Z"/>
+    <path d="M115 186 129 179V195L115 202Z" fill="url(#hatch)"/>
+    <path d="M81 192 65 205 70 230 77 233 74 209 92 195Z"/>
+    <path d="M115 202 129 215 123 240 130 237 137 212 122 198Z" fill="var(--tint)"/>
+    <path d="M103 199 119 216 115 238 123 240 129 215 115 202Z"/>
+    <path d="M70 230 77 233 83 229 78 207 93 196 90 195 74 209 77 233Z" fill="url(#hatch)"/>
+    <use href="#bolt" x="84" y="185"/><use href="#bolt" x="108" y="192"/>
+  </g>
+  <g stroke="var(--blue)" stroke-width="1.25">
+    <path d="m66 302 34-14 41 12-35 16Z" stroke-dasharray="3 4"/>
+    <path d="m75 259 24-11 30 9-24 12Z" fill="var(--lite)"/>
+    <path d="M75 259 105 269V299L75 289Z" fill="var(--blue)" fill-opacity=".8"/>
+    <path d="m105 269 24-12v30l-24 12Z" fill="var(--blue)"/>
+    <path d="M105 299V269L75 259M105 269 129 257" stroke="var(--paper)" stroke-width="1"/>
+  </g>
+</g>
+</svg>

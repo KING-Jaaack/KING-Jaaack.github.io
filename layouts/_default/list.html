@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{ if eq .Kind "taxonomy" }}
+  <div class="terms">{{ range .Data.Terms.Alphabetical }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} ({{ .Count }})</a>{{ end }}</div>
+{{ else }}
+  <div class="filters"><a href="/categories/">Categories</a><a href="/tags/">Tags</a></div>
+  {{ range .RegularPages.ByDate.Reverse }}{{ partial "row.html" . }}{{ end }}
+{{ end }}
+{{ end }}

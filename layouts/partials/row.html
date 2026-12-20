@@ -1,0 +1,8 @@
+<a class="row" href="{{ .RelPermalink }}">
+  <div>
+    <div class="meta"><span>{{ .Params.topic | default "Notes" }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time><small>{{ .ReadingTime }} min read</small></div>
+    <h3>{{ .Title }}</h3>
+    <p>{{ .Description | default (.Plain | truncate 115) }}</p>
+  </div>
+  {{ partial "icon.html" "external" }}
+</a>

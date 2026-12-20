@@ -2,13 +2,13 @@
 date = '2025-08-21T14:33:54+08:00'
 draft = false
 title = 'Welcome to My Blog'
-description = 'My first blog post - an introduction to my learning journey'
+description = 'Why I started this blog and what I plan to share as I learn.'
+topic = 'Personal'
 tags = ['introduction', 'blog', 'learning']
 categories = ['personal']
-author = 'KING Jack'
+author = 'Jack Wang'
 +++
 
-# Welcome to My Learning Notes
 
 Hello! 👋 Welcome to my personal blog where I document my learning journey in technology, AI, and programming.
 

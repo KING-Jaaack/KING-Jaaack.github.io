@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="hero">
+  <div>
+    <div class="kicker">Engineering notes</div>
+    <h1>Robotics &amp;<br><em>Intelligence</em><span>.</span></h1>
+    <p>Notes on robotics, machine learning, and the engineering behind intelligent systems.</p>
+  </div>
+  {{ partial "arm.html" . }}
+</section>
+<section>
+  <div class="heading"><h2>Latest writing</h2><a href="/posts/">View all {{ partial "icon.html" "arrow" }}</a></div>
+  {{ range first 5 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "row.html" . }}{{ end }}
+</section>
+{{ end }}

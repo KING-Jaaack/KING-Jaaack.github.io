@@ -1,175 +1,28 @@
-baseURL = 'https://KING-Jaaack.github.io/'
+baseURL = 'https://king-jaaack.github.io/'
 languageCode = 'en-us'
-title = "KING Jack's Learning Notes"
-theme = 'PaperMod'
-
+title = 'Jack Wang'
 enableRobotsTXT = true
-buildDrafts = false
-buildFuture = false
-buildExpired = false
-
-googleAnalytics = ""
-
-minify.disableXML = true
-minify.minifyOutput = true
+hasCJKLanguage = true
 
 [params]
-env = "production"
-title = "KING Jack's Learning Notes"
-description = "Document my learning notes"
-keywords = ["Blog", "Portfolio", "AI", "Machine Learning"]
-author = "KING Jack"
-images = [""]
-DateFormat = "January 2, 2006"
-defaultTheme = "auto"
-disableThemeToggle = false
-
-ShowReadingTime = true
-ShowShareButtons = true
-ShowPostNavLinks = true
-ShowBreadCrumbs = true
-ShowCodeCopyButtons = false
-ShowWordCount = true
-ShowRssButtonInSectionTermList = true
-UseHugoToc = true
-disableSpecial1stPost = false
-disableScrollToTop = false
-comments = false
-hidemeta = false
-hideSummary = false
-showtoc = false
-tocopen = false
-
-[params.assets]
-favicon = "/favicon.svg"
-favicon16x16 = "/favicon.svg"
-favicon32x32 = "/favicon.svg"
-apple_touch_icon = "/favicon.svg"
-safari_pinned_tab = "/safari-pinned-tab.svg"
-
-[params.label]
-text = "KING Jack's Learning Notes"
-icon = ""
-iconHeight = 35
-
-[params.profileMode]
-enabled = false
-title = "KING Jack's Learning Notes"
-subtitle = "Document my learning notes"
-imageUrl = ""
-imageWidth = 120
-imageHeight = 120
-imageTitle = ""
-[[params.profileMode.buttons]]
-name = "Posts"
-url = "/posts"
-
-[[params.profileMode.buttons]]
-name = "Tags"
-url = "/tags"
-
-[params.homeInfoParams]
-Title = "Hi there 👋"
-Content = "Welcome to my blog where I document my learning notes on AI, machine learning, and technology."
-
-[[params.socialIcons]]
-name = "twitter"
-url = "https://twitter.com/"
-
-[[params.socialIcons]]
-name = "github"
-url = "https://github.com/KING-Jaaack"
-
-[[params.socialIcons]]
-name = "email"
-url = "mailto:wangzj36@gmail.com"
-
-[params.analytics.google]
-SiteVerificationTag = ""
-
-[params.analytics.bing]
-SiteVerificationTag = ""
-
-[params.analytics.yandex]
-SiteVerificationTag = ""
-
-[menu]
-
-[[menu.main]]
-identifier = "categories"
-name = "categories"
-url = "/categories/"
-weight = 10
-
-[[menu.main]]
-identifier = "tags"
-name = "tags"
-url = "/tags/"
-weight = 20
-
-[[menu.main]]
-identifier = "search"
-name = "🔍"
-url = "/search/"
-weight = 30
-
-[markup]
-[markup.highlight]
-noClasses = false
-anchorLineNos = true
-codeFences = true
-guessSyntax = true
-lineNos = true
-style = "github"
-
-[markup.goldmark]
-[markup.goldmark.extensions]
-definitionList = true
-footnote = true
-linkify = true
-linkifyProtocol = 'https'
-strikethrough = true
-table = true
-taskList = true
-typographer = true
-
-[markup.goldmark.parser]
-autoHeadingID = true
-autoHeadingIDType = 'github'
-[markup.goldmark.parser.attribute]
-block = false
-title = true
-
-[markup.goldmark.renderer]
-hardWraps = false
-unsafe = true
-xhtml = false
+description = 'Notes on robotics, machine learning, and the engineering behind intelligent systems.'
+author = 'Jack Wang'
 
 [taxonomies]
-category = "categories"
-tag = "tags"
-series = "series"
+category = 'categories'
+tag = 'tags'
+series = 'series'
 
-[privacy]
-[privacy.vimeo]
-disabled = false
-simple = true
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
 
-[privacy.twitter]
-disabled = false
-enableDNT = true
-simple = true
+[markup.highlight]
+style = 'github-dark'
+lineNos = false
 
-[privacy.instagram]
-disabled = false
-simple = true
-
-[privacy.youtube]
-disabled = false
-privacyEnhanced = true
-
-[services]
-[services.instagram]
-disableInlineCSS = true
-[services.twitter]
-disableInlineCSS = true
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$', '$$'], ['\[', '\]']]
+inline = [['\(', '\)']]
